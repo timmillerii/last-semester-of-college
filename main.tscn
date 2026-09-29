@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://dtu4bwslkas85"]
 
 [ext_resource type="Script" uid="uid://b04sdqlqo12ht" path="res://scripts/player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cumokpn7dwf0a" path="res://scripts/npc.gd" id="2_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okhu5"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e87q"]
+size = Vector2(60, 60)
 
 [node name="main" type="Node2D" unique_id=2129462366]
 
@@ -12,11 +19,32 @@ offset_bottom = 648.0
 color = Color(0.11372549, 0.54901963, 0, 1)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=76322478]
-position = Vector2(576, 324)
+position = Vector2(574, 318)
 script = ExtResource("1_ig7tw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=972499642]
 shape = SubResource("RectangleShape2D_qeq5k")
 
-[node name="Polygon2D" type="Polygon2D" parent="Player" unique_id=1467092052]
-polygon = PackedVector2Array(49, 33, 48, 49, 65, 49, 64, 31)
+[node name="Polygon2D" type="Polygon2D" parent="Player" unique_id=2038274508]
+polygon = PackedVector2Array(-10, -10, -10, 9, 10, 9, 10, -10)
+
+[node name="NPC" type="StaticBody2D" parent="." unique_id=1839899219]
+position = Vector2(650, 320)
+script = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="NPC" unique_id=1743936382]
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=762865611]
+shape = SubResource("RectangleShape2D_okhu5")
+
+[node name="Area2D" type="Area2D" parent="NPC" unique_id=798707640]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC/Area2D" unique_id=933413183]
+shape = SubResource("RectangleShape2D_6e87q")
+
+[connection signal="body_entered" from="NPC/Area2D" to="NPC" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="NPC/Area2D" to="NPC" method="_on_area_2d_body_exited"]
