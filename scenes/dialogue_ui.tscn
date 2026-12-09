@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bgx2ec82mnae8"]
+
+[ext_resource type="Script" uid="uid://dglyl3wtqk8bk" path="res://dialogue_ui.gd" id="1_dwk8m"]
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1632073016]
+script = ExtResource("1_dwk8m")
+
+[node name="Panel" type="Panel" parent="." unique_id=59057060]
+offset_left = 150.0
+offset_top = 450.0
+offset_right = 1000.0
+offset_bottom = 630.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1732053178]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 830.0
+offset_bottom = 160.0
+text = "What’s up, how’s your final semester going?"
+autowrap_mode = 3
+
+[node name="Choice1" type="Button" parent="Panel" unique_id=1805067081]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 830.0
+offset_bottom = 105.0
+text = "I’m excited and determined to finish the semester strong!"
+
+[node name="Choice2" type="Button" parent="Panel" unique_id=1058391841]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 830.0
+offset_bottom = 160.0
+text = "I’m ready to graduate and move on with my life. Just one more semester, then I’m free."
+
+[connection signal="pressed" from="Panel/Choice1" to="." method="_on_choice_1_pressed"]
+[connection signal="pressed" from="Panel/Choice2" to="." method="_on_choice_2_pressed"]

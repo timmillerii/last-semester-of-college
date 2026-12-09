@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://xx7ysnm2eoh8"]
+
+[ext_resource type="Script" uid="uid://wqlkb0xx2qhi" path="res://scripts/character_creator.gd" id="1_tvdat"]
+
+[node name="CharacterCreator" type="Control" unique_id=239540678]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tvdat")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1246631445]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1213841808]
+layout_mode = 2
+
+[node name="NameInput" type="LineEdit" parent="VBoxContainer" unique_id=1817130334]
+layout_mode = 2
+
+[node name="Hairstyle" type="OptionButton" parent="VBoxContainer" unique_id=379883871]
+layout_mode = 2
+
+[node name="SkinTone" type="OptionButton" parent="VBoxContainer" unique_id=735643676]
+layout_mode = 2
+
+[node name="HairColor" type="OptionButton" parent="VBoxContainer" unique_id=201950182]
+layout_mode = 2
+
+[node name="Outfit" type="OptionButton" parent="VBoxContainer" unique_id=1508140808]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1534385834]
+layout_mode = 2

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cehkj86h7qtld"]
+
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="1_a0uco"]
+[ext_resource type="Script" uid="uid://cwq1b6qbky2x8" path="res://scripts/career_fair.gd" id="1_vxhdy"]
+[ext_resource type="PackedScene" uid="uid://bgx2ec82mnae8" path="res://scenes/dialogue_ui.tscn" id="2_vxhdy"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="3_8kaqo"]
+[ext_resource type="Script" uid="uid://8a1pdotbfb7t" path="res://scripts/career_fair_exit.gd" id="5_8kaqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(80, 80)
+
+[node name="CareerFair" type="Node2D" unique_id=1333789395]
+script = ExtResource("1_vxhdy")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1021719935]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("1_a0uco")]
+position = Vector2(575, 400)
+
+[node name="DialogueUI" parent="." unique_id=1632073016 instance=ExtResource("2_vxhdy")]
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("3_8kaqo")]
+
+[node name="CareerFairExit" type="Area2D" parent="." unique_id=50088890]
+position = Vector2(570, 95)
+script = ExtResource("5_8kaqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CareerFairExit" unique_id=41504650]
+visible = false
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="Label" type="Label" parent="." unique_id=1317438142]
+offset_left = 527.0
+offset_top = 35.0
+offset_right = 560.0
+offset_bottom = 68.0
+text = "EXIT"

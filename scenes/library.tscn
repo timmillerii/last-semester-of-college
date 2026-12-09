@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bugaxe8kamrxi"]
+
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="1_0cqvf"]
+[ext_resource type="Script" uid="uid://wpl7e0i2floc" path="res://scripts/library.gd" id="1_m4m2s"]
+[ext_resource type="Script" uid="uid://dt0tvmxu1hqsc" path="res://scripts/library_visuals.gd" id="3_n61aj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(120, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltp5q"]
+size = Vector2(110, 110)
+
+[node name="Library" type="Node2D" unique_id=1310898564]
+script = ExtResource("1_m4m2s")
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("1_0cqvf")]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1754044401]
+position = Vector2(581, 295)
+
+[node name="StudyArea" type="Area2D" parent="." unique_id=443298975]
+position = Vector2(176, 219)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StudyArea" unique_id=1298175799]
+position = Vector2(3, 13)
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="ExitArea" type="Area2D" parent="." unique_id=1700651930]
+position = Vector2(583, 582)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=752451156]
+position = Vector2(11, -3)
+shape = SubResource("RectangleShape2D_ltp5q")
+
+[node name="LibraryVisuals" type="Node2D" parent="." unique_id=144670147]
+z_index = -1
+script = ExtResource("3_n61aj")

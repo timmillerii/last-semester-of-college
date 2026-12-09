@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://badjxq7vprd7i"]
+
+[ext_resource type="Script" uid="uid://cvuuc2g7dmkqj" path="res://scripts/party_visuals.gd" id="1_0ibt0"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2_04b80"]
+[ext_resource type="Script" uid="uid://2vwwnm6eb5wm" path="res://scripts/party_exit.gd" id="3_nmpl3"]
+[ext_resource type="Script" uid="uid://cn3v75k56uuaf" path="res://scripts/party_characters.gd" id="4_nmpl3"]
+[ext_resource type="Script" uid="uid://chj1essv55nje" path="res://scripts/brooke_party.gd" id="5_kd4y6"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="6_p5wk4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(190, 45)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_okhu5"]
+radius = 55.0
+
+[node name="SigmaChi" type="Node2D" unique_id=193937809]
+
+[node name="PartyVisuals" type="Node2D" parent="." unique_id=700465543]
+script = ExtResource("1_0ibt0")
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("2_04b80")]
+position = Vector2(568, 433)
+
+[node name="PartyExit" type="Area2D" parent="." unique_id=1946693530]
+position = Vector2(575, 620)
+script = ExtResource("3_nmpl3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PartyExit" unique_id=831561082]
+visible = false
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="PartyCharacters" type="Node2D" parent="." unique_id=251774525]
+script = ExtResource("4_nmpl3")
+
+[node name="BrookeInteraction" type="Area2D" parent="." unique_id=252351840]
+position = Vector2(925, 260)
+script = ExtResource("5_kd4y6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BrookeInteraction" unique_id=1103114869]
+visible = false
+shape = SubResource("CircleShape2D_okhu5")
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("6_p5wk4")]

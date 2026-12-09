@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bkrh2g032rrwm"]
+
+[ext_resource type="Script" uid="uid://cr1ll53rfjabv" path="res://scripts/goodrich_advising.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="2"]
+
+[node name="GoodrichAdvising" type="Node2D" unique_id=146802115]
+script = ExtResource("1")
+
+[node name="StatsUI" parent="." unique_id=1192014727 instance=ExtResource("2")]

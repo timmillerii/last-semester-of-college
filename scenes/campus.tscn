@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://by140ej27bddv"]
+
+[ext_resource type="Script" uid="uid://c3yla2id7okh8" path="res://scripts/campus.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="3"]
+
+[node name="Campus" type="Node2D" unique_id=1940118013]
+script = ExtResource("1")
+
+[node name="Player" parent="." unique_id=1970922375 instance=ExtResource("2")]
+position = Vector2(1550, 2250)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1386063917]
+zoom = Vector2(1.5, 1.5)
+
+[node name="StatsUI" parent="." unique_id=534827017 instance=ExtResource("3")]

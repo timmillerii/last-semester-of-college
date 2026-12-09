@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://q4blit16nlxf"]
+
+[ext_resource type="Script" uid="uid://c40ujeduro2vs" path="res://scripts/astronomy_classroom.gd" id="1_h2ipf"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2_hhbit"]
+[ext_resource type="PackedScene" uid="uid://bgx2ec82mnae8" path="res://scenes/dialogue_ui.tscn" id="3_7xixq"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="4_hhbit"]
+[ext_resource type="Script" uid="uid://ciabu17vq3w0d" path="res://scripts/astronomy_exit.gd" id="5_7xixq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(95, 80)
+
+[node name="AstronomyClassroom" type="Node2D" unique_id=1847406696]
+script = ExtResource("1_h2ipf")
+
+[node name="Background" type="ColorRect" parent="." unique_id=689976276]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.31764707, 0.1254902, 1, 1)
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("2_hhbit")]
+position = Vector2(575, 400)
+
+[node name="DialogueUI" parent="." unique_id=1632073016 instance=ExtResource("3_7xixq")]
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("4_hhbit")]
+
+[node name="AstronomyExit" type="Area2D" parent="." unique_id=248154640]
+position = Vector2(575, 550)
+script = ExtResource("5_7xixq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AstronomyExit" unique_id=332732590]
+position = Vector2(8, 42)
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="Label" type="Label" parent="." unique_id=1056702187]
+visible = false
+offset_left = 520.0
+offset_top = 485.0
+offset_right = 560.0
+offset_bottom = 508.0
+text = "EXIT"

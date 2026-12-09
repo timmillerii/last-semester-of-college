@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dfje8exhrybak"]
+
+[ext_resource type="Script" uid="uid://bu3w1xsgjicph" path="res://scripts/ending_screen.gd" id="1_61pod"]
+
+[node name="EndingScreen" type="Control" unique_id=1641548075]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_61pod")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=232599374]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 200.0
+
+[node name="EndingTitle" type="Label" parent="VBoxContainer" unique_id=445281817]
+layout_mode = 2
+
+[node name="EndingParagraph" type="Label" parent="VBoxContainer" unique_id=256101496]
+layout_mode = 2
+autowrap_mode = 2

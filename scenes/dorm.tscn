@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cdqw6cdcc58sc"]
+
+[ext_resource type="Script" uid="uid://cdg6e2i5hgj48" path="res://scripts/dorm.gd" id="1_7foi5"]
+[ext_resource type="Script" uid="uid://67ef0un4wyd0" path="res://scripts/carl.gd" id="1_y41tm"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2_0alno"]
+[ext_resource type="Script" uid="uid://6uky7sytkfbe" path="res://scripts/dorm_visuals.gd" id="2_3ejig"]
+[ext_resource type="PackedScene" uid="uid://bgx2ec82mnae8" path="res://scenes/dialogue_ui.tscn" id="3_7foi5"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="4_3ejig"]
+[ext_resource type="Script" uid="uid://chk1sq3mvw3t0" path="res://scripts/carl_visuals.gd" id="4_65v74"]
+[ext_resource type="Script" uid="uid://dcm87x0p8i1r" path="res://scenes/dorm_exit.gd" id="5_0alno"]
+[ext_resource type="Script" uid="uid://dwycx16noqo4b" path="res://scripts/brooke_visuals.gd" id="9_7028b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6c44p"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmfxy"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(161, 107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltp5q"]
+size = Vector2(219, 221.5)
+
+[node name="Dorm" type="Node2D" unique_id=861226765]
+script = ExtResource("1_7foi5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1171094184]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.47898924, 0.3904274, 0.35447243, 1)
+
+[node name="DormVisuals" type="Node2D" parent="." unique_id=1205831379]
+script = ExtResource("2_3ejig")
+
+[node name="Carl" type="StaticBody2D" parent="." unique_id=694362053]
+position = Vector2(575, 170)
+script = ExtResource("1_y41tm")
+
+[node name="ColorRect" type="ColorRect" parent="Carl" unique_id=1985893471]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carl" unique_id=1990483940]
+visible = false
+shape = SubResource("RectangleShape2D_6c44p")
+
+[node name="Area2D" type="Area2D" parent="Carl" unique_id=1793915771]
+position = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Carl/Area2D" unique_id=1319631368]
+visible = false
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_lmfxy")
+
+[node name="CarlVisuals" type="Node2D" parent="Carl" unique_id=735856096]
+script = ExtResource("4_65v74")
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("2_0alno")]
+position = Vector2(698, 225)
+
+[node name="DialogueUI" parent="." unique_id=1632073016 instance=ExtResource("3_7foi5")]
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("4_3ejig")]
+
+[node name="DormExit" type="Area2D" parent="." unique_id=358673984]
+script = ExtResource("5_0alno")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DormExit" unique_id=90827819]
+visible = false
+position = Vector2(573.5, 593.5)
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="ExitSign" type="Label" parent="." unique_id=616822169]
+offset_left = 550.0
+offset_top = 508.0
+offset_right = 587.0
+offset_bottom = 531.0
+text = "EXIT "
+
+[node name="BedArea" type="Area2D" parent="." unique_id=778135497]
+position = Vector2(956, 204)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedArea" unique_id=1515475237]
+position = Vector2(37.5, 92.25)
+shape = SubResource("RectangleShape2D_ltp5q")
+
+[node name="Brooke" type="Node2D" parent="." unique_id=1377310931]
+position = Vector2(482, 178)
+script = ExtResource("9_7028b")
+
+[connection signal="body_entered" from="Carl/Area2D" to="Carl" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Carl/Area2D" to="Carl" method="_on_area_2d_body_exited"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bfstrjyfitetk"]
+
+[ext_resource type="Script" uid="uid://fpaoblsos8ne" path="res://scripts/week6_computer_lab.gd" id="1_kjw32"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2_qnilj"]
+[ext_resource type="PackedScene" uid="uid://bgx2ec82mnae8" path="res://scenes/dialogue_ui.tscn" id="3_gja12"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="4_eqd4c"]
+[ext_resource type="Script" uid="uid://deykq582b35xx" path="res://scripts/computer_lab_exit.gd" id="5_qnilj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(80, 80)
+
+[node name="Week6ComputerLab" type="Node2D" unique_id=627344492]
+script = ExtResource("1_kjw32")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2019598792]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1882353, 0.20392157, 0.24705882, 1)
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("2_qnilj")]
+position = Vector2(575, 400)
+
+[node name="DialogueUI" parent="." unique_id=1632073016 instance=ExtResource("3_gja12")]
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("4_eqd4c")]
+
+[node name="ComputerLabExit" type="Area2D" parent="." unique_id=812334524]
+position = Vector2(575, 550)
+script = ExtResource("5_qnilj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ComputerLabExit" unique_id=2014814648]
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="ExitSign" type="Label" parent="." unique_id=802227312]
+offset_left = 520.0
+offset_top = 485.0
+offset_right = 560.0
+offset_bottom = 508.0
+text = "EXIT "

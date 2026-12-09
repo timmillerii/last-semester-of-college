@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://e6sx5oa52q1t"]
+
+[ext_resource type="Script" uid="uid://d3fato5178pyp" path="res://scripts/goodrich_lobby.gd" id="1_ew7r2"]
+
+[node name="GoodrichLobby" type="Node2D" unique_id=1238530005]
+script = ExtResource("1_ew7r2")

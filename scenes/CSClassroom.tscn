@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cqe86ov7g1jpx"]
+
+[ext_resource type="PackedScene" uid="uid://bgx2ec82mnae8" path="res://scenes/dialogue_ui.tscn" id="1_nvql3"]
+[ext_resource type="Script" uid="uid://d1wuyklv1whbw" path="res://scripts/classroom_visuals.gd" id="2_1pgcq"]
+[ext_resource type="PackedScene" uid="uid://bi4xek4jgmq4v" path="res://scenes/player.tscn" id="2_61v1i"]
+[ext_resource type="PackedScene" uid="uid://2ey44mgw22eo" path="res://scenes/stats_ui.tscn" id="3_sjd30"]
+[ext_resource type="Script" uid="uid://b7cb0q5b4fr86" path="res://scripts/professor.gd" id="4_61v1i"]
+[ext_resource type="Script" uid="uid://3ueiqfs1xle5" path="res://scripts/daily_activity_ui.gd" id="5_sjd30"]
+[ext_resource type="Script" uid="uid://bwwt3njgppf3n" path="res://scripts/brooke_text_event.gd" id="6_dchst"]
+[ext_resource type="Script" uid="uid://bim54hiowsulx" path="res://scripts/professor_visuals.gd" id="6_ndyfb"]
+[ext_resource type="Script" uid="uid://cgxnoi3y2u2lg" path="res://scripts/brooke_friday_event.gd" id="7_d2x7q"]
+[ext_resource type="Script" uid="uid://cg8ulbkxeg5xk" path="res://scripts/week3_party_event.gd" id="8_lst4y"]
+[ext_resource type="Script" uid="uid://gwv6haef0mcp" path="res://scripts/classroom_exit.gd" id="9_hkt8y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qeq5k"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltp5q"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okhu5"]
+size = Vector2(80, 80)
+
+[node name="CSClassroom" type="Node2D" unique_id=735609668]
+
+[node name="Background" type="ColorRect" parent="." unique_id=477764912]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.9859714, 0.68484807, 0.3929166, 1)
+
+[node name="DialogueUI" parent="." unique_id=1632073016 instance=ExtResource("1_nvql3")]
+
+[node name="ClassroomVisuals" type="Node2D" parent="." unique_id=2082003897]
+script = ExtResource("2_1pgcq")
+
+[node name="Player" parent="." unique_id=487070799 instance=ExtResource("2_61v1i")]
+position = Vector2(575, 400)
+
+[node name="StatsUI" parent="." unique_id=762338868 instance=ExtResource("3_sjd30")]
+
+[node name="Professor" type="StaticBody2D" parent="." unique_id=1795272308]
+position = Vector2(575, 120)
+script = ExtResource("4_61v1i")
+
+[node name="ColorRect" type="ColorRect" parent="Professor" unique_id=1807234289]
+visible = false
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.219381, 0.08785548, 0.5431923, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Professor" unique_id=1007087909]
+visible = false
+shape = SubResource("RectangleShape2D_qeq5k")
+
+[node name="Area2D" type="Area2D" parent="Professor" unique_id=1158688133]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Professor/Area2D" unique_id=1934221325]
+visible = false
+shape = SubResource("RectangleShape2D_ltp5q")
+
+[node name="ProfessorVisuals" type="Node2D" parent="Professor" unique_id=2102999164]
+script = ExtResource("6_ndyfb")
+
+[node name="DailyActivityUI" type="CanvasLayer" parent="." unique_id=18153622]
+script = ExtResource("5_sjd30")
+
+[node name="ActivityPanel" type="Panel" parent="DailyActivityUI" unique_id=106915642]
+offset_left = 300.0
+offset_top = 350.0
+offset_right = 840.0
+offset_bottom = 570.0
+
+[node name="ActivityLabel" type="Label" parent="DailyActivityUI/ActivityPanel" unique_id=43612028]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 520.0
+offset_bottom = 55.0
+text = "How do you want to spend your evening?"
+
+[node name="SocialButton" type="Button" parent="DailyActivityUI/ActivityPanel" unique_id=552393291]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 135.0
+offset_right = 520.0
+offset_bottom = 180.0
+text = "Hang with Carl (+10 social, -5 stress, +5 Carl relationship)"
+
+[node name="WorkButton" type="Button" parent="DailyActivityUI/ActivityPanel" unique_id=1861910065]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 75.0
+offset_right = 520.0
+offset_bottom = 120.0
+text = "Work on CS Project (+10% progress, +5 stress, -5 social)"
+
+[node name="BrookeTextEvent" type="Node" parent="." unique_id=659570729]
+script = ExtResource("6_dchst")
+
+[node name="BrookeFridayEvent" type="Node" parent="." unique_id=2074549386]
+script = ExtResource("7_d2x7q")
+
+[node name="Week3PartyEvent" type="Node" parent="." unique_id=1008553590]
+script = ExtResource("8_lst4y")
+
+[node name="ClassroomExit" type="Area2D" parent="." unique_id=739960909]
+position = Vector2(575, 580)
+script = ExtResource("9_hkt8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClassroomExit" unique_id=207290143]
+visible = false
+shape = SubResource("RectangleShape2D_okhu5")
+
+[connection signal="body_entered" from="Professor/Area2D" to="Professor" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Professor/Area2D" to="Professor" method="_on_area_2d_body_exited"]

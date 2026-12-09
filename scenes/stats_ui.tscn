@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://2ey44mgw22eo"]
+
+[ext_resource type="Script" uid="uid://b8h7l2mrtbby1" path="res://scripts/stats_ui.gd" id="1_503uq"]
+
+[node name="StatsUI" type="CanvasLayer" unique_id=762338868]
+script = ExtResource("1_503uq")
+
+[node name="StatsPanel" type="Panel" parent="." unique_id=107503782]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 290.0
+
+[node name="StressLabel" type="Label" parent="StatsPanel" unique_id=1831568686]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 215.0
+offset_bottom = 38.0
+
+[node name="GraduationLabel" type="Label" parent="StatsPanel" unique_id=147993621]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 45.0
+offset_right = 215.0
+offset_bottom = 68.0
+
+[node name="CareerLabel" type="Label" parent="StatsPanel" unique_id=625707802]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 75.0
+offset_right = 215.0
+offset_bottom = 98.0
+
+[node name="SocialLabel" type="Label" parent="StatsPanel" unique_id=197837587]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 105.0
+offset_right = 215.0
+offset_bottom = 128.0
+
+[node name="MoneyLabel" type="Label" parent="StatsPanel" unique_id=862553089]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 135.0
+offset_right = 215.0
+offset_bottom = 158.0
+
+[node name="DateLabel" type="Label" parent="StatsPanel" unique_id=374707971]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 165.0
+offset_right = 215.0
+offset_bottom = 195.0
+
+[node name="CSProjectLabel" type="Label" parent="StatsPanel" unique_id=1597580641]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 195.0
+offset_right = 215.0
+offset_bottom = 225.0
+text = "CS Project: 0%"
+
+[node name="BrookeLabel" type="Label" parent="StatsPanel" unique_id=69827397]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 220.0
+offset_right = 235.0
+offset_bottom = 245.0
+text = "Brooke Relationship: 0%"

@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="Last Semester of College"
-run/main_scene="uid://dtu4bwslkas85"
+run/main_scene="uid://xx7ysnm2eoh8"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*uid://bo1k6xf6p3lrn"
+SaveLoadUI="*uid://62euofq18xxn"
 
 [display]
 
